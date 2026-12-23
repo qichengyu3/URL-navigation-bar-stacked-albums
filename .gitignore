@@ -42,3 +42,7 @@ Thumbs.db
 # SQLite WAL/SHM
 server/prisma/*.db-wal
 server/prisma/*.db-shm
+
+# electron-vite 构建输出
+out/
+desktop/out/

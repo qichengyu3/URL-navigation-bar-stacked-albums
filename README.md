@@ -94,9 +94,16 @@
 │   │   ├── middlewares/    鉴权、限流、签名、图片优化
 │   │   └── utils/          加密、图片处理、HTML 消毒
 │   └── scripts/            改密码、图标迁移、缩略图回填
+├── desktop/                电脑端（Electron + Vue 3 管理后台客户端）
+│   ├── src/main|preload|renderer
+│   └── build/              应用图标与托盘图标
 ├── deploy/                 Nginx 示例、生产 env 模板、打包脚本
 └── docs/                   部署说明、安全审查记录、界面截图
 ```
+
+## 💻 电脑端（可选）
+
+仓库的 `desktop/` 目录是配套的 Windows 桌面客户端（Electron + Vue 3），界面与网站后台一致，登录时可填写自己的服务器地址。开发与打包方式见 [desktop/README.md](desktop/README.md)。
 
 ## 🚀 快速开始
 

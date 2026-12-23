@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 构建与打包产物
+out/
+dist/
+release/
+
+# 环境变量（含密钥）
+.env
+.env.*
+!.env.example
+
+# 日志
+*.log
+npm-debug.log*
+
+# 设计草稿 / 旧图标素材
+build/qdbb-logo-*.png
+build/Modern_minimal_app_icon_logo_*.png
+build/extracted-exe-icon.ico
+
+# 同步工具冲突副本
+*冲突副本*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
