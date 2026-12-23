@@ -6,6 +6,10 @@
 
 ![首页预览](docs/screenshots/home-overview.jpg)
 
+## 📝 更新记录
+
+版本更新说明见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 🖼 界面预览
 
 | 电脑端首页 | 手机端首页 |
