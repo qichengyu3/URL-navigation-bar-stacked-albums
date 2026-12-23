@@ -2,6 +2,8 @@
 
 TabHub 导航站与博客后台的 Windows 桌面客户端，基于 Electron + Vue 3 构建，界面与网站后台保持一致，通过接口连接你的站点（网页版项目在同仓库的 `client/` 与 `server/`）。
 
+> 免安装版可在 [Releases](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases) 页面下载 `TabHub-<版本>-x64.exe`。
+
 ## 功能
 
 - 与网站后台一致的管理能力：网站、分类、博客文章、相册、软件下载、访问统计、访问日志、系统设置
