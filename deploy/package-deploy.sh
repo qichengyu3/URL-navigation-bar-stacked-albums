@@ -53,14 +53,15 @@ tar -C "$ROOT/server" -cf - \
 
 # ---------- 5. 附带配置文件与文档 ----------
 cp "$DEPLOY/env.production.example" "$STAGE/server/.env.production.example"
-cp "$DEPLOY/nginx-blog.conf"        "$STAGE/nginx-blog.conf"
-[[ -f "$ROOT/docs/部署流程-宝塔.md" ]] && cp "$ROOT/docs/部署流程-宝塔.md" "$STAGE/部署流程-宝塔.md"
+cp "$DEPLOY/nginx.conf.example"     "$STAGE/nginx.conf.example"
+[[ -f "$ROOT/docs/DEPLOY.md" ]] && cp "$ROOT/docs/DEPLOY.md" "$STAGE/DEPLOY.md"
 
 # ---------- 6. 自检 ----------
 fail=0
-[[ -f "$STAGE/server/data/.cos-secret" ]] || { echo "!! 缺少 server/data/.cos-secret（COS 密钥将无法解密）" >&2; fail=1; }
-[[ -f "$STAGE/server/prisma/dev.db"    ]] || { echo "!! 缺少 server/prisma/dev.db（数据库未打包）"     >&2; fail=1; }
-[[ -d "$STAGE/server/uploads"          ]] || { echo "!! 缺少 server/uploads（图标目录）"               >&2; fail=1; }
+# COS 未配置时不会生成 .cos-secret，属于可选功能，只提示不中止
+[[ -f "$STAGE/server/data/.cos-secret" ]] || echo "!! 提示：未找到 server/data/.cos-secret（未配置对象存储可忽略）" >&2
+[[ -f "$STAGE/server/prisma/dev.db"    ]] || { echo "!! 缺少 server/prisma/dev.db（请先执行 npx prisma db push 与 npm run db:seed）" >&2; fail=1; }
+[[ -d "$STAGE/server/uploads"          ]] || echo "!! 提示：未找到 server/uploads（首次上传后会自动创建）" >&2
 [[ -d "$STAGE/server/node_modules"     ]] && { echo "!! node_modules 被打进包里了（不应包含）"         >&2; fail=1; }
 [[ $fail -eq 0 ]] || { echo "打包中止" >&2; exit 1; }
 
@@ -74,4 +75,4 @@ echo "==> 打包完成: $OUT  ($SIZE)"
 echo "--- 包内顶层结构 ---"
 tar -tzf "$OUT" | awk -F/ 'NF<=2 && $0!="./"' | sort -u | head -30
 echo ""
-echo "上传到宝塔 /www/wwwroot/ 解压即可，后续步骤见「部署流程-宝塔.md」"
+echo "上传到服务器解压即可，后续步骤见 docs/DEPLOY.md"
