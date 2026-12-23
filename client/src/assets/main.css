@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
+  /* 不要全局开启 scroll-behavior: smooth：
+     刷新/路由切换时 window.scrollTo(0,0) 会被动画成一段缓慢滚动，
+     看起来像页面自己「往下滑」。需要平滑滚动的地方已在 scrollTo / scrollIntoView 里单独指定 behavior: 'smooth'。 */
   body {
     @apply bg-slate-50 text-slate-800 font-sans antialiased;
   }
