@@ -1,0 +1,167 @@
+/* ============================================================
+   博客正文渲染样式（前台详情页 + 后台编辑器预览共用）
+   亮色默认，.dark（前台暗色）与 .admin-tech（后台）各覆盖一套
+   ============================================================ */
+.md-body {
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.md-body > *:first-child { margin-top: 0; }
+.md-body > *:last-child { margin-bottom: 0; }
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.6em 0 0.7em;
+  scroll-margin-top: 90px;
+}
+.md-body h1 { font-size: 1.7em; padding-bottom: 0.35em; border-bottom: 1px solid #e2e8f0; }
+.md-body h2 { font-size: 1.4em; padding-bottom: 0.3em; border-bottom: 1px solid #e2e8f0; }
+.md-body h3 { font-size: 1.2em; }
+.md-body h4 { font-size: 1.05em; }
+.md-body h5, .md-body h6 { font-size: 0.95em; color: #475569; }
+
+.md-body p { margin: 0.9em 0; }
+.md-body a { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+.md-body a:hover { color: #1d4ed8; }
+
+.md-body strong { color: #0f172a; font-weight: 700; }
+.md-body em { font-style: italic; }
+.md-body del { opacity: 0.65; }
+.md-body mark { background: rgba(250, 204, 21, 0.45); color: inherit; padding: 0 3px; border-radius: 3px; }
+
+.md-body ul, .md-body ol { margin: 0.9em 0; padding-left: 1.6em; }
+.md-body ul { list-style: disc; }
+.md-body ol { list-style: decimal; }
+.md-body li { margin: 0.35em 0; }
+.md-body li > ul, .md-body li > ol { margin: 0.3em 0; }
+.md-body li::marker { color: #64748b; }
+.md-body input[type='checkbox'] { margin-right: 6px; vertical-align: -1px; accent-color: #3b82f6; }
+
+.md-body blockquote {
+  margin: 1.1em 0;
+  padding: 0.7em 1.1em;
+  border-left: 4px solid #60a5fa;
+  background: rgba(59, 130, 246, 0.07);
+  color: #475569;
+  border-radius: 0 10px 10px 0;
+}
+.md-body blockquote > *:first-child { margin-top: 0; }
+.md-body blockquote > *:last-child { margin-bottom: 0; }
+
+.md-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.42em;
+  border-radius: 6px;
+  background: rgba(100, 116, 139, 0.14);
+  color: #be185d;
+}
+.md-body pre {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.65;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+.md-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+  white-space: pre;
+}
+
+.md-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1em 0;
+  display: block;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.10);
+}
+
+.md-body hr { border: 0; height: 1px; background: #e2e8f0; margin: 2em 0; }
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1em 0;
+  font-size: 0.94em;
+  display: block;
+  overflow-x: auto;
+}
+.md-body th, .md-body td {
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.md-body th { background: rgba(148, 163, 184, 0.14); font-weight: 600; color: #0f172a; }
+.md-body tr:nth-child(even) td { background: rgba(148, 163, 184, 0.06); }
+
+/* ---------------- 前台暗色 ---------------- */
+.dark .md-body { color: #cbd5e1; }
+.dark .md-body h1, .dark .md-body h2, .dark .md-body h3, .dark .md-body h4,
+.dark .md-body h5, .dark .md-body h6, .dark .md-body strong { color: #f1f5f9; }
+.dark .md-body h1, .dark .md-body h2 { border-bottom-color: rgba(148, 163, 184, 0.22); }
+.dark .md-body h5, .dark .md-body h6 { color: #94a3b8; }
+.dark .md-body a { color: #7dd3fc; }
+.dark .md-body a:hover { color: #bae6fd; }
+.dark .md-body blockquote {
+  background: rgba(34, 211, 238, 0.07);
+  border-left-color: #22d3ee;
+  color: #94a3b8;
+}
+.dark .md-body code {
+  background: rgba(148, 163, 184, 0.18);
+  color: #f9a8d4;
+}
+.dark .md-body pre {
+  background: #0b1120;
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.dark .md-body hr { background: rgba(148, 163, 184, 0.22); }
+.dark .md-body th, .dark .md-body td { border-color: rgba(148, 163, 184, 0.22); }
+.dark .md-body th { background: rgba(148, 163, 184, 0.12); color: #f1f5f9; }
+.dark .md-body tr:nth-child(even) td { background: rgba(148, 163, 184, 0.05); }
+.dark .md-body img { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
+
+/* ---------------- 后台编辑器预览（浅色，与前台亮色一致） ---------------- */
+.admin-tech .md-body { color: #334155; font-size: 15.5px; }
+.admin-tech .md-body h1,
+.admin-tech .md-body h2,
+.admin-tech .md-body h3,
+.admin-tech .md-body h4,
+.admin-tech .md-body h5,
+.admin-tech .md-body h6 { color: #0f172a !important; background: none; -webkit-text-fill-color: currentColor; }
+.admin-tech .md-body h1,
+.admin-tech .md-body h2 { border-bottom-color: #e2e8f0; }
+.admin-tech .md-body h5,
+.admin-tech .md-body h6 { color: #475569 !important; }
+.admin-tech .md-body strong { color: #0f172a; }
+.admin-tech .md-body a { color: #2563eb; }
+.admin-tech .md-body blockquote { background: rgba(59, 130, 246, 0.07); border-left-color: #60a5fa; color: #475569; }
+.admin-tech .md-body code { background: rgba(100, 116, 139, 0.14); color: #be185d; }
+.admin-tech .md-body pre { background: #0f172a; border-color: rgba(148, 163, 184, 0.15); color: #e2e8f0; }
+.admin-tech .md-body hr { background: #e2e8f0; }
+.admin-tech .md-body th,
+.admin-tech .md-body td { border-color: #e2e8f0; }
+.admin-tech .md-body th { background: rgba(148, 163, 184, 0.14); color: #0f172a; }
+.admin-tech .md-body tr:nth-child(even) td { background: rgba(148, 163, 184, 0.06); }
+.admin-tech .md-body li::marker { color: #64748b; }

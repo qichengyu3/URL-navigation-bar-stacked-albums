@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Category {
+  id        Int        @id @default(autoincrement())
+  name      String
+  slug      String     @unique
+  parentId  Int?
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  parent    Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Category[] @relation("CategoryHierarchy")
+  sites     Site[]
+}
+
+model Site {
+  id          Int       @id @default(autoincrement())
+  title       String
+  url         String    @unique
+  description String?
+  icon        String?
+  iconType    String    @default("auto")
+  categoryId  Int?
+  categoryIds String?
+  sortOrder   Int       @default(0)
+  clickCount  Int       @default(0)
+  hidden      Boolean   @default(false) // 前台隐藏：仅后台可见，前台列表/搜索/热门/直出页都不展示
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  category    Category? @relation(fields: [categoryId], references: [id])
+  clicks      ClickLog[]
+}
+
+// 专业软件下载：独立于网址导航（Site/Category），前台 /software 分组方块 + /software/:id 详情页，后台独立「软件下载」管理
+model SoftwareCategory {
+  id        Int        @id @default(autoincrement())
+  name      String
+  desc      String? // 分类说明，显示在分类标题下方（如版本/激活说明）
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     Software[]
+}
+
+model Software {
+  id          Int               @id @default(autoincrement())
+  name        String
+  icon        String? // 图标：上传后的 /uploads 路径、http(s) 外链或 data URL
+  description String? // 软件说明/安装提示
+  categoryId  Int?
+  sortOrder   Int               @default(0)
+  hidden      Boolean           @default(false) // 前台隐藏：仅后台可见
+  clickCount  Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  category    SoftwareCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  links       SoftwareLink[]
+  clicks      SoftwareClickLog[]
+
+  @@index([categoryId])
+}
+
+model SoftwareClickLog {
+  id         Int      @id @default(autoincrement())
+  softwareId Int
+  createdAt  DateTime @default(now())
+  software   Software @relation(fields: [softwareId], references: [id], onDelete: Cascade)
+
+  @@index([softwareId, createdAt])
+}
+
+// 一个软件可挂多条夸克网盘分享链接（不同版本）
+model SoftwareLink {
+  id         Int      @id @default(autoincrement())
+  softwareId Int
+  version    String? // 版本/备注，如 "2026"（可空）
+  url        String // 夸克网盘分享链接
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  software   Software @relation(fields: [softwareId], references: [id], onDelete: Cascade)
+
+  @@index([softwareId])
+}
+
+// 每次点击一条日志，用于按天/周/月/季度统计点击量排名
+model ClickLog {
+  id        Int      @id @default(autoincrement())
+  siteId    Int
+  createdAt DateTime @default(now())
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, createdAt])
+}
+
+// 每次前台页面访问记一条（PV），用于按日/周/月统计访问量、访客数、来源、设备等。
+// day / hour 已按 STATS_TZ（默认 Asia/Shanghai）换算后落库，容器跑在 UTC 也不会把天算错。
+model VisitLog {
+  id           Int      @id @default(autoincrement())
+  day          String // YYYY-MM-DD（统计时区）
+  hour         Int // 0-23（统计时区）
+  path         String // 访问的页面路径，如 / 、/albums/3
+  visitorId    String // HMAC(IP + UA) 的不可逆指纹，统计独立访客用
+  ip           String @default("") // 访客 IP（仅后台「访问日志」可见，首次上线前为空）
+  country      String @default("") // 国家/地区
+  region       String @default("") // 省份（精确到省，直辖市为城市名）
+  city         String @default("") // 城市
+  isp          String @default("") // 运营商
+  language     String @default("") // 浏览器语言，如 zh-CN
+  device       String @default("desktop") // desktop | mobile | tablet
+  browser      String @default("其他")
+  platform     String @default("其他") // 操作系统
+  referrerHost String @default("") // 来源站点域名，不带路径和参数
+  referrerType String @default("direct") // direct | search | internal | external
+  durationMs   Int @default(0) // 页面停留时长（毫秒，前端按可见时间累计后回传；0 = 尚未回传）
+  isAdmin      Boolean @default(false) // 已登录管理员自己的访问
+  createdAt    DateTime @default(now())
+
+  @@index([day])
+  @@index([createdAt])
+  @@index([visitorId, day])
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Album {
+  id        Int      @id @default(autoincrement())
+  name      String
+  city      String?
+  desc      String?
+  cover     String? // 封面完整 URL
+  coverKey  String? // 封面在 COS 的 Key（删除时同步）
+  dir       String   @default("h") // 封面横竖 h/v
+  ar        String   @default("16 / 10")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  photos    Photo[]
+}
+
+model Photo {
+  id        Int      @id @default(autoincrement())
+  albumId   Int
+  url       String
+  key       String // COS Key（删除时同步）
+  thumbKey  String? // 缩略图 COS Key（瀑布流用，空则前端回退大图）
+  title     String?
+  ar        String   @default("16 / 9")
+  width     Int?
+  height    Int?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  album     Album    @relation(fields: [albumId], references: [id], onDelete: Cascade)
+
+  @@index([albumId])
+}
+
+// 博客文章分类（独立于书签站点分类，互不影响）
+model BlogCategory {
+  id        Int        @id @default(autoincrement())
+  name      String
+  slug      String     @unique
+  color     String     @default("blue") // 展示用色系：blue | cyan | indigo | violet | emerald | amber | rose
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  posts     BlogPost[]
+}
+
+// 博客文章：正文为 Markdown，后台编辑器负责渲染预览
+model BlogPost {
+  id          Int           @id @default(autoincrement())
+  title       String
+  slug        String        @unique
+  summary     String        @default("") // 摘要，留空时由正文自动截取
+  content     String        @default("") // Markdown 正文
+  cover       String        @default("") // 封面图 URL，可为空（前台用渐变色兜底）
+  bilibiliUrl   String      @default("") // 哔哩哔哩视频链接（文章页右上角预览卡片，可留空）
+  bilibiliBvid  String      @default("") // 从链接解析出的 BV 号
+  bilibiliTitle String      @default("") // B 站视频标题（保存时抓取，失败为空）
+  bilibiliCover String      @default("") // B 站视频封面 URL
+  categoryId  Int?
+  tags        String        @default("") // 逗号分隔的标签，如「前端,Vue」
+  status      String        @default("draft") // draft（草稿） | published（已发布）
+  pinned      Boolean       @default(false)
+  noindex     Boolean       @default(false) // 搜索引擎隐藏：前台不展示、不进 sitemap、不推送百度（仅后台可见）
+  viewCount   Int           @default(0)
+  wordCount   Int           @default(0)
+  readingTime Int           @default(0) // 预计阅读分钟数
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  category    BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+}

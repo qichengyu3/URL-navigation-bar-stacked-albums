@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabHub 导航 - 精选网址导航与个人博客</title>
+    <meta name="description" content="TabHub 导航 - 精选网址导航与个人博客，收录实用网站、分享原创文章。" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TabHub" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta property="og:site_name" content="TabHub 导航" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TabHub 导航 - 精选网址导航与个人博客" />
+    <meta property="og:description" content="TabHub 导航 - 精选网址导航与个人博客，收录实用网站、分享原创文章。" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      // 在首屏渲染前应用主题，避免闪屏：
+      // 用户手动切换过就用已保存的选择，否则跟随系统 prefers-color-scheme
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      /* 首屏底色与启动屏：脚本加载/刷新期间先显示，Vue 挂载后由 main.js 淡出移除 */
+      html, body { margin: 0; background: #f5f8ff; }
+      html.dark, html.dark body { background: #0f172a; }
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(640px 420px at 50% 28%, #e8f1ff 0%, #f5f9ff 62%, #eef4ff 100%);
+        transition: opacity 0.32s ease, visibility 0.32s ease;
+      }
+      html.dark #boot-loader {
+        background: radial-gradient(640px 420px at 50% 28%, #172554 0%, #0f172a 62%, #0b1220 100%);
+      }
+      #boot-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        transform: translateY(-12px);
+      }
+      .boot-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #3b82f6, #4f46e5);
+        color: #fff;
+        font: 800 26px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 14px 32px rgba(59, 130, 246, 0.32);
+        animation: boot-pulse 1.3s ease-in-out infinite;
+      }
+      .boot-name {
+        font: 600 15px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+        color: #334155;
+        letter-spacing: 2px;
+      }
+      html.dark .boot-name { color: #cbd5e1; }
+      .boot-dots { display: flex; gap: 6px; }
+      .boot-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #60a5fa;
+        animation: boot-bounce 1s ease-in-out infinite;
+      }
+      .boot-dots span:nth-child(2) { animation-delay: 0.15s; background: #818cf8; }
+      .boot-dots span:nth-child(3) { animation-delay: 0.3s; background: #a78bfa; }
+      @keyframes boot-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      @keyframes boot-bounce {
+        0%, 100% { transform: translateY(0); opacity: 0.45; }
+        50% { transform: translateY(-5px); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-logo, .boot-dots span { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loader" aria-hidden="true">
+      <div class="boot-inner">
+        <div class="boot-logo">享</div>
+        <div class="boot-name">TabHub 导航</div>
+        <div class="boot-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
