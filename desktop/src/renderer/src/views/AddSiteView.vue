@@ -205,7 +205,7 @@ onMounted(async () => {
         </div>
 
         <div class="field-group">
-          <label>网址</label>
+          <label>网址 <span class="field-hint">必填</span></label>
           <div class="url-wrap">
             <span class="url-icon">
               <img v-if="faviconUrl && !faviconError" :src="faviconUrl" alt="" @error="faviconError = true" />
@@ -227,7 +227,7 @@ onMounted(async () => {
         </div>
 
         <div class="field-group">
-          <label>标题</label>
+          <label>标题 <span class="field-hint">自动抓取，可手动修改</span></label>
           <input
             v-model="title"
             class="field"
@@ -239,7 +239,7 @@ onMounted(async () => {
         </div>
 
         <div class="field-group">
-          <label>简介（可选）</label>
+          <label>简介（可选）<span class="field-hint">自动抓取，可手动修改</span></label>
           <textarea
             v-model="description"
             class="field"
@@ -393,10 +393,44 @@ onMounted(async () => {
   margin-bottom: 14px;
 }
 .field-group label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
-  color: var(--text-2);
-  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.field-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+/* 输入框统一为白底 + 可见边框，避免灰底看起来像禁用态 */
+.field-group .field {
+  background: #fff;
+  border: 1px solid #c9cdd4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  min-height: 42px;
+}
+.field-group .field::placeholder {
+  color: #a9aeb8;
+}
+.field-group .field:hover {
+  background: #fff;
+  border-color: #94bfff;
+}
+.field-group .field:focus {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.12);
+}
+.field-group textarea.field {
+  min-height: 84px;
+  line-height: 1.6;
 }
 
 /* 网址输入框（favicon + 加载状态） */
@@ -405,15 +439,19 @@ onMounted(async () => {
   align-items: center;
   gap: 9px;
   padding: 0 12px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #c9cdd4;
+  border-radius: 10px;
+  min-height: 42px;
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
+.url-wrap:hover {
+  border-color: #94bfff;
+}
 .url-wrap:focus-within {
-  border-color: rgba(22, 93, 255, 0.5);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.12);
 }
 .url-icon {
   width: 18px;
@@ -443,6 +481,12 @@ onMounted(async () => {
   padding: 10px 0;
   font-size: 15px;
   color: var(--text);
+}
+.url-input::placeholder {
+  color: #a9aeb8;
+}
+.url-input::placeholder {
+  color: #a9aeb8;
 }
 .spinner {
   width: 14px;
