@@ -6,7 +6,7 @@
           <img v-if="settings.logo" :src="getImageUrl(settings.logo)" alt="" class="w-full h-full object-contain" />
           <span v-else class="text-white text-2xl font-bold">享</span>
         </div>
-        <h1 class="text-xl font-bold text-slate-800">TabHub 导航 管理后台</h1>
+        <h1 class="text-xl font-bold text-slate-800">享趣导航栏 管理后台</h1>
         <p class="text-slate-500 mt-2">请登录以继续</p>
       </div>
 
@@ -41,7 +41,7 @@
           <el-form-item>
             <el-input
               v-model="server"
-              placeholder="服务器地址，如 https://nav.example.com"
+              placeholder="服务器地址，如 https://blog.qcy33.com"
               size="large"
             />
           </el-form-item>
@@ -58,7 +58,7 @@
         </el-form>
 
         <p class="text-center text-sm text-slate-400 mt-4">
-          电脑端「TabHub」· TabHub 导航管理后台
+          电脑端「享趣」· 享趣导航栏管理后台
         </p>
       </div>
     </div>
@@ -114,7 +114,7 @@ async function handleLogin() {
       ElMessage.success('登录成功')
       // 登录后回到被中断的页面（如刚填一半的「添加网站」），没有则进后台首页
       const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
-      const target = redirect.startsWith('/') ? redirect : '/admin'
+      const target = redirect.startsWith('/') ? redirect : '/admin/add'
       router.replace(target)
     } catch (err) {
       const msg =

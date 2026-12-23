@@ -3,7 +3,7 @@ import { useAuthStore } from '../stores/auth'
 
 // 桌面端使用哈希路由（loadFile 加载，file:// 下无法使用 history 路由）
 const routes = [
-  { path: '/', redirect: '/admin' },
+  { path: '/', redirect: '/admin/add' },
   {
     path: '/login',
     name: 'Login',
@@ -29,7 +29,7 @@ const routes = [
       { path: 'desktop', name: 'AdminDesktop', component: () => import('../views/AdminDesktop.vue'), meta: { title: '桌面设置' } }
     ]
   },
-  { path: '/:pathMatch(.*)*', redirect: '/admin' }
+  { path: '/:pathMatch(.*)*', redirect: '/admin/add' }
 ]
 
 const router = createRouter({
@@ -60,7 +60,7 @@ router.beforeEach((to) => {
 
   // 已登录再访问登录页，直接回后台
   if (to.path === '/login' && authStore.isAuthenticated) {
-    return { path: '/admin' }
+    return { path: '/admin/add' }
   }
 })
 
@@ -68,7 +68,7 @@ router.afterEach((to) => {
   // 后台与登录页启用 Arco 风格主题（与网站后台一致）
   document.body.classList.toggle('admin-tech', to.path === '/login' || to.path.startsWith('/admin'))
   const pageTitle = to.meta?.title || '管理后台'
-  document.title = `${pageTitle} · TabHub`
+  document.title = `${pageTitle} · 享趣`
 })
 
 export default router
