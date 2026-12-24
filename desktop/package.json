@@ -1,6 +1,6 @@
 {
   "name": "tabhub-desktop",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "TabHub - 导航站与博客管理后台电脑端",
   "main": "./out/main/index.js",
   "author": "TabHub",

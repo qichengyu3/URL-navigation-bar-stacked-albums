@@ -8,7 +8,7 @@ import { fetchPageMeta } from './fetchTitle'
 // GPU 子进程崩溃白屏的关键开关，且不影响硬件加速本身。
 app.commandLine.appendSwitch('disable-gpu-sandbox')
 // 固定 AppUserModelID，保证任务栏分组与图标正确（与 electron-builder appId 一致）
-app.setAppUserModelId('com.tabhub.desktop')
+app.setAppUserModelId('com.qiqu.xiangqu')
 
 // 窗口/任务栏图标：Windows 任务栏需要多尺寸 ICO 才会正确显示，打包后放在 resources/icon.ico
 const APP_ICON = app.isPackaged
@@ -94,7 +94,7 @@ function createWindow() {
     minWidth: 880,
     minHeight: 540,
     show: false,
-    title: 'TabHub - 管理后台',
+    title: '享趣 - 管理后台',
     backgroundColor: '#f2f3f5',
     autoHideMenuBar: true,
     icon: APP_ICON,
@@ -114,11 +114,11 @@ function createWindow() {
   if (process.platform === 'win32' && typeof mainWindow.setAppDetails === 'function') {
     try {
       mainWindow.setAppDetails({
-        appId: 'com.tabhub.desktop',
+        appId: 'com.qiqu.xiangqu',
         appIconPath: process.execPath,
         appIconIndex: 0,
         relaunchCommand: `"${app.getPath('exe')}"`,
-        relaunchDisplayName: 'TabHub'
+        relaunchDisplayName: '享趣'
       })
     } catch (e) {
       console.error('setAppDetails failed:', e)
@@ -127,7 +127,10 @@ function createWindow() {
 
   if (s.isMaximized) mainWindow.maximize()
 
-  mainWindow.once('ready-to-show', () => mainWindow.show())
+  mainWindow.once('ready-to-show', () => {
+    // 开机自启（--hidden）时只创建托盘，不显示主窗口
+    if (!startHidden) mainWindow.show()
+  })
 
   if (isDev) {
     mainWindow.loadURL(process.env.ELECTRON_RENDERER_URL)
@@ -180,7 +183,7 @@ function showMainWindow(focusAdd) {
 function createTray() {
   const icon = nativeImage.createFromDataURL('data:image/png;base64,' + TRAY_ICON_B64)
   tray = new Tray(icon)
-  tray.setToolTip('TabHub - 导航站与博客管理后台')
+  tray.setToolTip('享趣 - 导航站与博客管理后台')
   const menu = Menu.buildFromTemplate([
     { label: '打开主界面', click: () => showMainWindow(false) },
     { label: '快速添加网址', click: () => showMainWindow(true) },
@@ -208,12 +211,26 @@ function registerGlobalShortcut(shortcut) {
 }
 
 // ------- 开机自启动 -------
-function applyAutoLaunch(enable) {
-  app.setLoginItemSettings({
-    openAtLogin: !!enable,
-    openAsHidden: true // 开机静默启动到托盘，不弹窗口
-  })
+// 便携版每次运行会解压到临时目录，process.execPath 指向临时路径、重启后失效；
+// electron-builder 的 portable 启动器会提供 PORTABLE_EXECUTABLE_FILE，必须注册它。
+const AUTO_LAUNCH_ARGS = ['--hidden']
+function launchExePath() {
+  return process.env.PORTABLE_EXECUTABLE_FILE || app.getPath('exe')
 }
+function applyAutoLaunch(enable) {
+  const opts = {
+    openAtLogin: !!enable,
+    path: launchExePath(),
+    args: AUTO_LAUNCH_ARGS
+  }
+  if (process.platform === 'darwin') opts.openAsHidden = true
+  app.setLoginItemSettings(opts)
+}
+function isAutoLaunchEnabled() {
+  return app.getLoginItemSettings({ path: launchExePath(), args: AUTO_LAUNCH_ARGS }).openAtLogin
+}
+// 开机自启时带 --hidden 参数：静默启动到托盘，不弹主窗口
+const startHidden = process.argv.includes('--hidden')
 
 // ------- IPC -------
 ipcMain.handle('fetch-page-meta', async (_e, url) => {
@@ -238,7 +255,7 @@ ipcMain.handle('get-settings', () => {
   return {
     shortcut,
     shortcutRegistered: globalShortcut.isRegistered(shortcut),
-    autoLaunch: app.getLoginItemSettings().openAtLogin
+    autoLaunch: isAutoLaunchEnabled()
   }
 })
 
@@ -259,7 +276,11 @@ ipcMain.handle('set-shortcut', (_e, shortcut) => {
 
 ipcMain.handle('set-auto-launch', (_e, enable) => {
   applyAutoLaunch(enable)
-  return app.getLoginItemSettings().openAtLogin
+  const on = isAutoLaunchEnabled()
+  const s = loadSettings()
+  s.autoLaunch = on
+  saveSettings(s)
+  return on
 })
 
 ipcMain.handle('open-external', (_e, url) => {
@@ -288,7 +309,13 @@ if (!gotSingleInstanceLock) {
     if (registerGlobalShortcut(shortcut)) {
       currentShortcut = shortcut
     }
-    applyAutoLaunch(!!s.autoLaunch)
+    // 只在用户明确设置过时同步系统自启项；未设置过则读取当前系统状态并记录
+    if (typeof s.autoLaunch === 'boolean') {
+      applyAutoLaunch(s.autoLaunch)
+    } else {
+      s.autoLaunch = isAutoLaunchEnabled()
+      saveSettings(s)
+    }
 
     createWindow()
     createTray()
