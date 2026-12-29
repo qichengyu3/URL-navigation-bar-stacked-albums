@@ -1,0 +1,54 @@
+services:
+  server:
+    build: ./server
+    container_name: tabb-server
+    restart: unless-stopped
+    # 注意：server 容器以非 root 用户 node (UID 1000) 运行，Linux 宿主机首次部署前需确保以下挂载目录可写：
+    #   chown -R 1000:1000 ./server/prisma ./server/uploads ./server/backups ./server/data
+    volumes:
+      - ./server/prisma:/app/prisma
+      - ./server/uploads:/app/uploads
+      # 备份快照落在宿主机，容器重建后依然可下载
+      - ./server/backups:/app/backups
+      # 持久化 COS 加密密钥文件（.cos-secret），防止容器重建后数据库中的 COS 密文无法解密
+      - ./server/data:/app/data
+    environment:
+      - NODE_ENV=production
+      # 未设置 JWT_SECRET / API_SIGN_SECRET / BACKUP_ENC_KEY 时容器会拒绝启动（安全要求）
+      - JWT_SECRET=${JWT_SECRET:?部署前请设置 JWT_SECRET 环境变量}
+      - API_SIGN_SECRET=${API_SIGN_SECRET:?部署前请设置 API_SIGN_SECRET 环境变量}
+      - BACKUP_ENC_KEY=${BACKUP_ENC_KEY:?部署前请设置 BACKUP_ENC_KEY 环境变量}
+      - COS_ENC_KEY=${COS_ENC_KEY:-}
+      - SITE_URL=${SITE_URL:-}
+      - BAIDU_PUSH_TOKEN=${BAIDU_PUSH_TOKEN:-}
+      - API_ENCRYPT_RESPONSE=${API_ENCRYPT_RESPONSE:-0}
+      - TRUST_PROXY=${TRUST_PROXY:-1}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-24h}
+      - CORS_ORIGIN=${CORS_ORIGIN:-*}
+      # 统计按北京时间划分每天/每周/每月；容器系统时区同时设为上海，日志时间也一致
+      - TZ=${TZ:-Asia/Shanghai}
+      - STATS_TZ=${STATS_TZ:-Asia/Shanghai}
+    networks:
+      - tabb-network
+    # 不使用 --accept-data-loss：表结构破坏性变更时直接失败，
+    # 而不是静默丢数据
+    command: >
+      sh -c "npx prisma db push && npm start"
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_SIGN_SECRET: ${API_SIGN_SECRET:?部署前请设置 API_SIGN_SECRET 环境变量}
+    container_name: tabb-client
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    networks:
+      - tabb-network
+
+networks:
+  tabb-network:
+    driver: bridge

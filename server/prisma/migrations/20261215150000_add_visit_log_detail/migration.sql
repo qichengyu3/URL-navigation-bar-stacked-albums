@@ -1,0 +1,8 @@
+-- 访问日志补充明细字段：IP、归属地（国家/省/市/运营商）、浏览器语言
+-- 均为 NOT NULL DEFAULT ''，只新增列，不影响已有数据
+ALTER TABLE "VisitLog" ADD COLUMN "ip" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "VisitLog" ADD COLUMN "country" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "VisitLog" ADD COLUMN "region" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "VisitLog" ADD COLUMN "city" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "VisitLog" ADD COLUMN "isp" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "VisitLog" ADD COLUMN "language" TEXT NOT NULL DEFAULT '';

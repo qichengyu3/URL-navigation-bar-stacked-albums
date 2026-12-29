@@ -1,0 +1,435 @@
+/* ============================================================
+   后台主题：Arco Design Pro 风格（浅色）
+   - 作用域：.admin-tech（后台根节点 / body.admin-tech / popper-class）
+   - 只影响后台与登录页，前台不受影响
+   - 色板：主色 #165DFF、页面底 #F2F3F5、卡片 #FFF、边框 #E5E6EB
+    文字 #1D2129 / #4E5969 / #86909C，圆角 4px（按钮/输入框 4px、卡片 8px）
+   ============================================================ */
+
+.admin-tech {
+  color-scheme: light;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Element Plus 变量 → Arco Design 色板 */
+  --el-color-primary: #165dff;
+  --el-color-primary-light-3: #4080ff;
+  --el-color-primary-light-5: #6aa1ff;
+  --el-color-primary-light-7: #94bfff;
+  --el-color-primary-light-8: #bedaff;
+  --el-color-primary-light-9: #e8f3ff;
+  --el-color-primary-dark-2: #0e42d2;
+
+  --el-color-success: #00b42a;
+  --el-color-success-light-9: #e8ffea;
+  --el-color-warning: #ff7d00;
+  --el-color-warning-light-9: #fff7e8;
+  --el-color-danger: #f53f3f;
+  --el-color-danger-light-9: #ffece8;
+  --el-color-error: #f53f3f;
+  --el-color-info: #86909c;
+
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-bg-color-page: #f2f3f5;
+
+  --el-text-color-primary: #1d2129;
+  --el-text-color-regular: #4e5969;
+  --el-text-color-secondary: #86909c;
+  --el-text-color-placeholder: #c9cdd4;
+  --el-text-color-disabled: #c9cdd4;
+
+  --el-border-color: #e5e6eb;
+  --el-border-color-light: #e5e6eb;
+  --el-border-color-lighter: #f2f3f5;
+  --el-border-color-extra-light: #f7f8fa;
+  --el-border-color-dark: #c9cdd4;
+
+  --el-fill-color: #f2f3f5;
+  --el-fill-color-light: #f7f8fa;
+  --el-fill-color-lighter: #f7f8fa;
+  --el-fill-color-extra-light: #fafbfc;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-dark: #e5e6eb;
+  --el-fill-color-darker: #e5e6eb;
+
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 2px;
+  --el-mask-color: rgba(29, 33, 41, 0.6);
+  --el-box-shadow-light: 0 4px 16px rgba(29, 33, 41, 0.08);
+  --el-box-shadow: 0 8px 24px rgba(29, 33, 41, 0.1);
+  --el-disabled-bg-color: #f7f8fa;
+  --el-disabled-text-color: #c9cdd4;
+  --el-disabled-border-color: #e5e6eb;
+
+  background-color: #f2f3f5;
+  color: #1d2129;
+}
+body.admin-tech { background-color: #f2f3f5; }
+
+/* ---------------- Tailwind 常用色映射（后台浅色语义） ---------------- */
+.admin-tech .text-slate-800 { color: #1d2129 !important; }
+.admin-tech .text-slate-700 { color: #272e3b !important; }
+.admin-tech .text-slate-600 { color: #4e5969 !important; }
+.admin-tech .text-slate-500 { color: #86909c !important; }
+.admin-tech .text-slate-400 { color: #86909c !important; }
+.admin-tech .text-slate-300 { color: #c9cdd4 !important; }
+.admin-tech .text-primary { color: #165dff !important; }
+
+.admin-tech .border-slate-100 { border-color: #e5e6eb !important; }
+.admin-tech .border-slate-200 { border-color: #e5e6eb !important; }
+.admin-tech .border-slate-300 { border-color: #c9cdd4 !important; }
+
+.admin-tech .bg-slate-50 { background-color: #f7f8fa !important; }
+.admin-tech .bg-slate-100 { background-color: #f2f3f5 !important; }
+.admin-tech .bg-slate-200 { background-color: #e5e6eb !important; }
+.admin-tech .bg-slate-300 { background-color: #e5e6eb !important; }
+.admin-tech .bg-primary-50 { background-color: #e8f3ff !important; }
+.admin-tech .bg-green-50 { background-color: #e8ffea !important; }
+.admin-tech .bg-purple-50 { background-color: #f5e8ff !important; }
+.admin-tech .bg-orange-50 { background-color: #fff3e8 !important; }
+.admin-tech .bg-yellow-400 { background-color: #ffb400 !important; }
+.admin-tech .bg-orange-400 { background-color: #ff7d00 !important; }
+.admin-tech .bg-emerald-400 { background-color: #00b42a !important; }
+.admin-tech .bg-amber-400 { background-color: #ff9a2e !important; }
+.admin-tech .text-green-500,
+.admin-tech .text-emerald-600 { color: #00b42a !important; }
+.admin-tech .text-purple-500 { color: #722ed1 !important; }
+.admin-tech .text-orange-500 { color: #ff7d00 !important; }
+.admin-tech .text-rose-500,
+.admin-tech .text-rose-600 { color: #f53f3f !important; }
+.admin-tech .text-amber-500 { color: #ff9a2e !important; }
+
+/* 悬停态（Arco 悬停用浅灰，不再出现浅底白字） */
+.admin-tech .hover\:bg-slate-50:hover,
+.admin-tech .hover\:bg-gray-50:hover { background-color: #f7f8fa !important; }
+.admin-tech .hover\:bg-slate-100:hover,
+.admin-tech .hover\:bg-gray-100:hover { background-color: #f2f3f5 !important; }
+.admin-tech .hover\:bg-slate-200:hover { background-color: #e5e6eb !important; }
+.admin-tech .hover\:bg-white:hover { background-color: #ffffff !important; }
+.admin-tech .hover\:bg-blue-600:hover { background-color: #4080ff !important; }
+.admin-tech .hover\:text-indigo-700:hover { color: #165dff !important; }
+.admin-tech .hover\:text-red-600:hover { color: #f53f3f !important; }
+.admin-tech .group:hover .group-hover\:text-indigo-700 { color: #165dff !important; }
+.admin-tech .group:hover .group-hover\:text-primary { color: #165dff !important; }
+
+/* 标题（Arco 页面标题为纯色，不要渐变） */
+.admin-tech h1 { color: #1d2129; }
+.admin-tech h2 { color: #1d2129; }
+
+/* ---------------- 通用卡片 / 面板 ---------------- */
+.admin-tech .kpi-card,
+.admin-tech .panel {
+  background: #ffffff;
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(29, 33, 41, 0.04);
+}
+.admin-tech .panel-title { color: #1d2129; }
+.admin-tech .panel-title small { color: #86909c; }
+
+/* 分段切换（quick-tabs） */
+.admin-tech .quick-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 4px;
+  background: #f2f3f5;
+}
+.admin-tech .quick-tab {
+  padding: 6px 14px;
+  border-radius: 3px;
+  font-size: 13px;
+  color: #4e5969;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.admin-tech .quick-tab:hover { color: #1d2129; }
+.admin-tech .quick-tab-active {
+  background: #ffffff;
+  color: #165dff !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(29, 33, 41, 0.1);
+}
+
+/* 状态徽标 / 提示条 */
+.admin-tech .realtime-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8ffea;
+  color: #009a29;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid #aff0b5;
+}
+.admin-tech .realtime-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00b42a;
+  animation: admin-pulse 1.8s ease-in-out infinite;
+}
+@keyframes admin-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.admin-tech .notice {
+  background: #e8f3ff;
+  border: 1px solid #bedaff;
+  color: #0e42d2;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.admin-tech .notice-warn {
+  background: #fff7e8;
+  border-color: #ffd8a8;
+  color: #b25b00;
+}
+
+/* 统计页里的原生表格 / 涨跌色 */
+.admin-tech table thead th {
+  color: #4e5969 !important;
+  background: #f7f8fa !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #e5e6eb !important;
+}
+.admin-tech .period-table td,
+.admin-tech .td { color: #1d2129 !important; border-bottom-color: #f2f3f5 !important; }
+.admin-tech .change-up { color: #00b42a !important; }
+.admin-tech .change-down { color: #f53f3f !important; }
+.admin-tech .legend-item { color: #4e5969 !important; }
+
+/* ---------------- 布局与登录页共用 Logo ---------------- */
+.admin-tech .admin-logo {
+  background: #165dff;
+  box-shadow: none;
+}
+
+/* ---------------- Element Plus 组件（Arco 化） ---------------- */
+.admin-tech .el-button {
+  border-radius: 4px;
+  font-weight: 500;
+}
+.admin-tech .el-button--primary {
+  --el-button-bg-color: #165dff;
+  --el-button-border-color: #165dff;
+  --el-button-hover-bg-color: #4080ff;
+  --el-button-hover-border-color: #4080ff;
+  --el-button-active-bg-color: #0e42d2;
+  --el-button-active-border-color: #0e42d2;
+}
+.admin-tech .el-button--primary.is-plain {
+  color: #165dff;
+  background: #e8f3ff !important;
+  border-color: #bedaff !important;
+}
+.admin-tech .el-button--danger.is-plain {
+  color: #f53f3f;
+  background: #ffece8 !important;
+  border-color: #fdcdc5 !important;
+}
+.admin-tech .el-button--warning.is-plain {
+  color: #ff7d00;
+  background: #fff7e8 !important;
+  border-color: #ffd8a8 !important;
+}
+.admin-tech .el-button--success.is-plain {
+  color: #00b42a;
+  background: #e8ffea !important;
+  border-color: #aff0b5 !important;
+}
+.admin-tech .el-button.is-disabled,
+.admin-tech .el-button.is-disabled:hover {
+  background: #f7f8fa !important;
+  color: #c9cdd4 !important;
+  border-color: #e5e6eb !important;
+}
+
+/* 输入类控件：Arco 输入框为浅灰填充 + 聚焦白底蓝边 */
+.admin-tech .el-input__wrapper,
+.admin-tech .el-textarea__inner,
+.admin-tech .el-select__wrapper {
+  background-color: #f2f3f5 !important;
+  box-shadow: 0 0 0 1px transparent inset !important;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.admin-tech .el-input__wrapper:hover,
+.admin-tech .el-select__wrapper:hover { background-color: #e5e6eb !important; }
+.admin-tech .el-input__wrapper.is-focus,
+.admin-tech .el-textarea__inner:focus,
+.admin-tech .el-select__wrapper.is-focused {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #165dff inset !important;
+}
+.admin-tech .el-input__inner,
+.admin-tech .el-textarea__inner { color: #1d2129; }
+.admin-tech .el-input__inner::placeholder,
+.admin-tech .el-textarea__inner::placeholder { color: #86909c; }
+/* 弹窗内白底表单：给输入框补一圈浅边框 */
+.admin-tech .el-dialog .el-input__wrapper,
+.admin-tech .el-dialog .el-textarea__inner,
+.admin-tech .el-dialog .el-select__wrapper {
+  background-color: #f7f8fa !important;
+  box-shadow: 0 0 0 1px #e5e6eb inset !important;
+}
+.admin-tech .el-dialog .el-input__wrapper.is-focus,
+.admin-tech .el-dialog .el-textarea__inner:focus,
+.admin-tech .el-dialog .el-select__wrapper.is-focused {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #165dff inset !important;
+}
+.admin-tech .el-input-number__decrease,
+.admin-tech .el-input-number__increase {
+  background-color: #f2f3f5 !important;
+  color: #4e5969;
+  border-color: #e5e6eb !important;
+}
+
+/* 表格：Arco 表头浅灰、行悬停浅灰、底部分隔线 #F2F3F5 */
+.admin-tech .el-table {
+  --el-table-bg-color: #ffffff;
+  --el-table-tr-bg-color: #ffffff;
+  --el-table-header-bg-color: #f7f8fa;
+  --el-table-header-text-color: #4e5969;
+  --el-table-text-color: #1d2129;
+  --el-table-border-color: #f2f3f5;
+  --el-table-row-hover-bg-color: #f7f8fa;
+  background: #ffffff;
+}
+.admin-tech .el-table th.el-table__cell {
+  background: #f7f8fa !important;
+  color: #4e5969 !important;
+  font-weight: 600;
+}
+.admin-tech .el-table td.el-table__cell { border-bottom-color: #f2f3f5; }
+.admin-tech .el-table--border .el-table__inner-wrapper::after,
+.admin-tech .el-table--border::after,
+.admin-tech .el-table--border::before { background: #e5e6eb; }
+.admin-tech .el-table__empty-text { color: #86909c; }
+.admin-tech .el-table .el-table__cell { background: transparent; }
+.admin-tech .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafbfc !important;
+}
+.admin-tech .el-table__inner-wrapper::before { background: #e5e6eb; }
+
+/* 弹窗 */
+.admin-tech .el-dialog {
+  background: #ffffff !important;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(29, 33, 41, 0.14);
+  padding: 20px 24px;
+}
+.admin-tech .el-dialog__header { padding-bottom: 14px; }
+.admin-tech .el-dialog__title { color: #1d2129; font-weight: 600; font-size: 16px; }
+.admin-tech .el-dialog__headerbtn .el-dialog__close { color: #86909c; }
+.admin-tech .el-dialog__headerbtn:hover .el-dialog__close { color: #1d2129; }
+.admin-tech .el-dialog__body { padding: 0; color: #4e5969; }
+.admin-tech .el-overlay { background-color: rgba(29, 33, 41, 0.45); }
+
+/* 确认框 / 消息 / 通知 */
+.admin-tech .el-message-box {
+  background: #ffffff !important;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(29, 33, 41, 0.14);
+  padding: 20px 24px;
+}
+.admin-tech .el-message-box__title { color: #1d2129; font-weight: 600; }
+.admin-tech .el-message-box__content { color: #4e5969; }
+.admin-tech .el-message-box__headerbtn .el-message-box__close { color: #86909c; }
+.admin-tech .el-message-box__headerbtn:hover .el-message-box__close { color: #1d2129; }
+.admin-tech .el-message-box__input .el-input__wrapper { background-color: #f7f8fa !important; box-shadow: 0 0 0 1px #e5e6eb inset !important; }
+.admin-tech .el-message {
+  background: #ffffff !important;
+  border: 1px solid #e5e6eb !important;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(29, 33, 41, 0.12);
+}
+.admin-tech .el-message .el-message__content { color: #1d2129 !important; }
+.admin-tech .el-message .el-message__closeBtn { color: #86909c; }
+.admin-tech .el-notification {
+  background: #ffffff !important;
+  border: 1px solid #e5e6eb !important;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(29, 33, 41, 0.12);
+}
+.admin-tech .el-notification__title { color: #1d2129; }
+.admin-tech .el-notification__content { color: #4e5969; }
+
+/* 下拉 / 气泡浮层（popper 会 teleport 到 body，body.admin-tech 提供作用域） */
+.el-popper.admin-tech {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e6eb !important;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(29, 33, 41, 0.12) !important;
+  color: #4e5969;
+  color-scheme: light;
+}
+.el-popper.admin-tech .el-select-dropdown__item { color: #4e5969; }
+.el-popper.admin-tech .el-select-dropdown__item:hover,
+.el-popper.admin-tech .el-select-dropdown__item.is-hovering {
+  background-color: #f2f3f5;
+  color: #1d2129;
+}
+.el-popper.admin-tech .el-select-dropdown__item.is-selected { color: #165dff; font-weight: 600; }
+.admin-tech .el-popper,
+.admin-tech .el-tooltip__popper,
+.admin-tech .el-popover {
+  background-color: #ffffff !important;
+  border-color: #e5e6eb !important;
+  color: #4e5969;
+}
+.admin-tech .el-popper__arrow::before {
+  background-color: #ffffff !important;
+  border-color: #e5e6eb !important;
+}
+
+/* 日期选择面板 */
+.admin-tech .el-picker-panel { background: #ffffff; color: #4e5969; border-radius: 6px; }
+.admin-tech .el-date-picker__header-label,
+.admin-tech .el-picker-panel__icon-btn,
+.admin-tech .el-date-range-picker__content .el-date-range-picker__header { color: #1d2129; }
+.admin-tech .el-date-table td.available:hover { color: #165dff; }
+.admin-tech .el-date-table td.in-range .el-date-table-cell { background-color: #e8f3ff; }
+.admin-tech .el-date-table td.start-date .el-date-table-cell__text,
+.admin-tech .el-date-table td.end-date .el-date-table-cell__text { background-color: #165dff; color: #fff; }
+.admin-tech .el-picker-panel__footer { background: #fff; border-top: 1px solid #f2f3f5; }
+
+/* 分页 / 开关 / 复选 */
+.admin-tech .el-pagination { --el-pagination-bg-color: transparent; color: #4e5969; }
+.admin-tech .el-pager li { background: transparent; color: #4e5969; border-radius: 4px; }
+.admin-tech .el-pager li:hover { color: #165dff; }
+.admin-tech .el-pager li.is-active { color: #165dff; font-weight: 600; background: #e8f3ff; }
+.admin-tech .el-switch__core { border-color: #c9cdd4; background: #c9cdd4; }
+.admin-tech .el-switch.is-checked .el-switch__core { border-color: #165dff; background: #165dff; }
+.admin-tech .el-checkbox__inner { background-color: #fff; border-color: #c9cdd4; }
+.admin-tech .el-checkbox__label { color: #4e5969; }
+
+/* 表单 / 分割线 / 上传 / 抽屉 / 加载 */
+.admin-tech .el-form-item__label { color: #4e5969; }
+.admin-tech .el-form-item__error { color: #f53f3f; }
+.admin-tech .el-divider { border-color: #e5e6eb; }
+.admin-tech .el-divider__text { background-color: #ffffff; color: #86909c; }
+.admin-tech .el-upload__tip { color: #86909c; }
+.admin-tech .el-upload-dragger {
+  background-color: #f7f8fa !important;
+  border-color: #c9cdd4 !important;
+  border-radius: 6px;
+}
+.admin-tech .el-upload-dragger:hover { border-color: #165dff !important; }
+.admin-tech .el-drawer { background: #ffffff !important; }
+.admin-tech .el-drawer__title { color: #1d2129; }
+.admin-tech .el-loading-mask { background-color: rgba(255, 255, 255, 0.72) !important; }
+.admin-tech .el-loading-text { color: #86909c; }
+.admin-tech .el-tag { border-radius: 3px; }
+.admin-tech .el-empty__description p { color: #86909c; }
+
+/* 滚动条 */
+.admin-tech ::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-tech ::-webkit-scrollbar-track { background: transparent; }
+.admin-tech ::-webkit-scrollbar-thumb { background: #c9cdd4; border-radius: 4px; }
+.admin-tech ::-webkit-scrollbar-thumb:hover { background: #a9aeb8; }
