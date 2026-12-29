@@ -1,11 +1,5 @@
 # TabHub 导航
 
-一个干净、顺手的个人网址导航站，同时带博客、相册、访问统计与完整管理后台。Vue 3 + Express + Prisma + SQLite，单机即可跑起来，也支持对象存储托管相册。
-
-> 开箱自带演示分类与站点数据（全部是公开网站），登录后台就能改成自己的收藏。
-
-![首页预览](docs/screenshots/home-desktop.png)
-
 ## 📝 更新记录
 
 完整更新记录见 [CHANGELOG.md](CHANGELOG.md)，带附件下载的版本见 [GitHub Releases](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases)。
@@ -18,11 +12,17 @@
 | v2.0.0 | 2026-12-23 | 在网址导航基础上新增博客（分类标签 / 封面 / B 站视频卡片 / 自动保存 / 定时发布）、访问统计与 Excel 导出、专业软件下载（分类方块 + 夸克网盘多版本弹窗）、Electron 电脑端、SEO 爬虫直出与 sitemap、首页骨架屏 / 暗色模式 / PWA |
 | v1.0.0 | 2026-10-19 | 首个开源版本：网址导航、相册（腾讯云 COS 可选托管）、管理后台（站点 / 分类增删改查、拖拽排序、批量导入导出、站点设置）、COS 密钥 AES-256-GCM 加密入库、一键备份恢复与 Docker Compose 部署 |
 
+一个干净、顺手的个人网址导航站，同时带博客、相册、访问统计与完整管理后台。Vue 3 + Express + Prisma + SQLite，单机即可跑起来，也支持对象存储托管相册。
+
+> 开箱自带演示分类与站点数据（全部是公开网站），登录后台就能改成自己的收藏。
+
+![首页预览](docs/screenshots/home-overview.jpg)
+
 ## 🖼 界面预览
 
 | 电脑端首页 | 手机端首页 |
 |---|---|
-| ![电脑端首页](docs/screenshots/home-desktop.png) | ![手机端首页](docs/screenshots/home-mobile.png) |
+| ![电脑端首页](docs/screenshots/home-overview.jpg) | ![手机端首页](docs/screenshots/home-mobile.png) |
 
 | 后台概览 | 后台网站管理 |
 |---|---|
