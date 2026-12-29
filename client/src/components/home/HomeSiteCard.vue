@@ -11,7 +11,10 @@
           v-if="showIcon"
           :src="getSiteIconUrl(site.icon)"
           :alt="site.title"
+          :width="variant === 'large' ? 32 : 24"
+          :height="variant === 'large' ? 32 : 24"
           loading="lazy"
+          decoding="async"
           :class="[variant === 'large' ? 'w-8 h-8' : 'w-6 h-6', 'object-contain card-icon']"
           @error="onImgError"
         />
@@ -77,7 +80,7 @@ watch(
   }
 )
 
-const showIcon = computed(() => Boolean(props.site?.icon) && !props.failed && !localFailed.value)
+const showIcon = computed(() => Boolean(props.site?.icon && String(props.site.icon).trim()) && !props.failed && !localFailed.value)
 const hasHighlight = computed(() => Boolean(props.highlightQuery && props.highlightQuery.trim()))
 
 const titleClass = computed(() =>

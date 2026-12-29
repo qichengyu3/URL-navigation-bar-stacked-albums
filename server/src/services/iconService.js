@@ -7,6 +7,7 @@ import fsp from 'fs/promises';
 import crypto from 'crypto';
 import { checkSafeUrl } from './ssrfGuard.js';
 import { validateSvgContent } from '../utils/svgGuard.js';
+import { optimizeIconBuffer } from '../utils/iconConvert.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOAD_DIR = path.join(__dirname, '../../uploads');
@@ -223,11 +224,14 @@ async function downloadIcon(url, timeout = 3000) {
       }
     }
 
-    const fileName = `${crypto.randomBytes(12).toString('hex')}.${extension}`;
+    // 入库前自动将大尺寸 PNG/JPG 与 .ico 转为最大 96×96 的轻量 WebP，避免前台重复传输数百 KB 图标
+    const finalIcon = await optimizeIconBuffer(buffer, extension, { maxDim: 96, quality: 85 });
+
+    const fileName = `${crypto.randomBytes(12).toString('hex')}.${finalIcon.ext}`;
     const filePath = path.join(UPLOAD_DIR, fileName);
 
     await fsp.mkdir(UPLOAD_DIR, { recursive: true });
-    await fsp.writeFile(filePath, buffer);
+    await fsp.writeFile(filePath, finalIcon.buffer);
 
     return `/uploads/${fileName}`;
   } catch (err) {

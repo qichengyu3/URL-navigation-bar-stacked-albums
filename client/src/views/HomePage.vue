@@ -79,7 +79,7 @@
                 @open-site="openSite" @icon-error="handleImageError"
               />
               <div class="space-y-8">
-                <div v-for="category in categories" :key="category.id" :id="'category-' + category.id" class="category-section">
+                <div v-for="category in visibleCategories" :key="category.id" :id="'category-' + category.id" class="category-section">
                   <div class="flex flex-wrap items-center gap-4 mb-4">
                     <h2 class="text-lg font-semibold text-slate-800">
                       {{ category.name }} <span class="text-sm font-normal text-slate-400">({{ categoryCounts[category.id] || 0 }})</span>
@@ -103,6 +103,7 @@
                     />
                   </div>
                 </div>
+                <div v-if="hasMoreCategories" ref="categorySentinel" class="h-1" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -190,6 +191,8 @@ import HomeSiteCard from '../components/home/HomeSiteCard.vue'
 import HomeSkeleton from '../components/home/HomeSkeleton.vue'
 
 const POPULAR_MIN_SHOWN = 3
+const INITIAL_RENDERED_CATEGORIES = 3
+const CATEGORY_RENDER_STEP = 3
 const HOT_PINNED_SLUGS = ['open']
 const HOT_EXCLUDED_SLUGS = ['yinshi']
 
@@ -218,6 +221,40 @@ const drawerOpen = ref(false)
 const failedIcons = ref(new Set())
 const showBackToTop = ref(false)
 const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 640 : false)
+const renderedCategoryCount = ref(INITIAL_RENDERED_CATEGORIES)
+const categorySentinel = ref(null)
+let categoryObserver = null
+
+const visibleCategories = computed(() => categories.value.slice(0, renderedCategoryCount.value))
+const hasMoreCategories = computed(() => renderedCategoryCount.value < categories.value.length)
+
+function setupCategoryObserver() {
+  if (categoryObserver) {
+    categoryObserver.disconnect()
+    categoryObserver = null
+  }
+  if (!hasMoreCategories.value || !categorySentinel.value) return
+  if (typeof IntersectionObserver === 'undefined') {
+    renderedCategoryCount.value = categories.value.length
+    return
+  }
+  categoryObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        renderedCategoryCount.value = Math.min(
+          categories.value.length,
+          renderedCategoryCount.value + CATEGORY_RENDER_STEP
+        )
+      }
+    },
+    { rootMargin: '450px 0px' }
+  )
+  categoryObserver.observe(categorySentinel.value)
+}
+
+watch([categorySentinel, () => categories.value.length, renderedCategoryCount], () => {
+  nextTick(setupCategoryObserver)
+})
 
 function collectTreeIds(cat) {
   const ids = [cat.id]
@@ -294,6 +331,10 @@ function scrollToCategory(category) {
   searchQuery.value = ''; activeTab.value = null; activeSubCategory.value = null; activeSubCategoryParent.value = null
   if (category) {
     activeCategoryId.value = category.id
+    const idx = categories.value.findIndex((c) => c.id === category.id)
+    if (idx >= 0 && idx + 1 > renderedCategoryCount.value) {
+      renderedCategoryCount.value = Math.min(categories.value.length, idx + 2)
+    }
     nextTick(() => document.getElementById('category-' + category.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   } else {
     activeCategoryId.value = null; window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -326,6 +367,10 @@ onMounted(async () => {
 onUnmounted(() => {
   window.removeEventListener('resize', onResize)
   window.removeEventListener('scroll', onScroll)
+  if (categoryObserver) {
+    categoryObserver.disconnect()
+    categoryObserver = null
+  }
 })
 </script>
 

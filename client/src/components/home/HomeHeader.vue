@@ -18,8 +18,8 @@
 
         <!-- 中间：Logo（仅手机端显示，桌面端由侧边栏承担）；点击整页刷新 -->
         <a href="/" class="header-center-logo" title="刷新页面">
-          <div v-if="settings.logo" class="w-7 h-7 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700 flex-shrink-0">
-            <img :src="getImageUrl(settings.logo)" :alt="settings.siteName || 'Logo'" class="w-full h-full object-contain" />
+          <div v-if="settings.logo && settings.logo.trim()" class="w-7 h-7 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700 flex-shrink-0">
+            <img :src="iconUrl(getImageUrl(settings.logo.trim()), 96)" :alt="settings.siteName || 'Logo'" width="28" height="28" decoding="async" class="w-full h-full object-contain" />
           </div>
           <div v-else class="w-7 h-7 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0">
             <span class="text-white text-sm font-semibold">T</span>
@@ -75,6 +75,7 @@
 
 <script setup>
 import { getImageUrl } from '../../composables/useSettings'
+import { iconUrl } from '../../utils/image'
 
 defineProps({
   settings: {

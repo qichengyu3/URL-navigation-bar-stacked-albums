@@ -6,9 +6,45 @@
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
-| v2.1.0（最新） | 2026-12-29 | 安全加固与性能优化：操作审计、令牌吊销、备份完整性、统计与首页性能、电脑端修复。下载：[v2.1.0 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.0) |
+| v2.1.1（最新） | 2026-12-29 | 图片全链路瘦身、首页渐进挂载与主线程减负，移动端 Lighthouse 性能 92 → 97。下载：[v2.1.1 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.1) |
+| v2.1.0 | 2026-12-29 | 安全加固与性能优化：操作审计、令牌吊销、备份完整性、统计与首页性能、电脑端修复。下载：[v2.1.0 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.0) |
 | v2.0.0 | 2026-12-23 | 新增博客模块、访问统计、专业软件下载、Electron 电脑端与 SEO 直出 |
 | v1.0.0 | 2026-10-19 | 首个开源版本：网址导航、相册、管理后台、COS 加密存储与备份恢复 |
+
+---
+
+## [2.1.1] - 2026-12-29
+
+性能优化版本：针对 PageSpeed / Lighthouse 报告做图片瘦身、首页分类渐进渲染与关键路径减负，不改交互与架构。
+
+### 本次更新一览
+
+| 类别 | 更新内容 |
+| --- | --- |
+| 图片瘦身 | 站点图标 / Logo / 软件图标统一 96×96 WebP；新增零依赖 ICO 转码与存量批量优化脚本；Banner、文章小卡启用响应式 `srcset` |
+| 首页提速 | 分类区块按 IntersectionObserver 渐进挂载；移除首页无条件预取（含 Markdown 解析器），后台预取移入 AdminLayout；SW 预缓存 69 → 36 |
+| 细节兜底 | 补齐图片 `width` / `height` 与 `decoding="async"`；`cover` / `logo` / `icon` 空值兜底，消除空 `src` 请求 |
+| 实测提升 | 移动端 Lighthouse 性能 92 → 97，首页传输量 1577KB → 341KB，TBT 220ms → 130ms，LCP 2.7s → 2.1s，CLS 0 |
+
+### 新增
+
+- **图标转码器**：`server/src/utils/iconConvert.js` 支持 PNG 帧与 32/24/8/4-bit BMP DIB + AND 透明掩码的 ICO 解析，输出最大 96×96 WebP；极端文件安全回退原图
+- **批量优化脚本**：`npm run optimize:icons`（支持 `--dry-run`）一次性把存量站点图标、软件图标与站点 Logo 转为 96×96 WebP 并更新数据库引用，默认保留原文件
+- **响应式图片**：`imgSrcset()` 工具，首页 Banner 使用 `640 / 800 / 1400 / 1600` 四档，文章小卡使用 `320 / 640` 两档
+
+### 优化
+
+- **图标自动压缩**：自动抓取的站点图标入库前统一压缩为 ≤96×96 的轻量 WebP
+- **动态缩放档位**：`/uploads` 图片缩放白名单新增 `96`；已经是 `.webp` 的图标直出静态文件，不再触发动态转码与限流
+- **首页分类渐进挂载**：首屏先渲染前 3 个分类，其余通过 IntersectionObserver 每次加载 3 个（提前 450px）；点击侧边栏分类会立刻展开并滚动到位
+- **减少首页主线程开销**：去掉首页对博客详情 / 相册 / 后台页面的无条件预取；后台管理入口单独预取其页面分包
+- **SW 预缓存收敛**：不再预缓存 `Admin*`、`el-*`、`dayjs`、`markdown`、登录页等分包，预缓存资源由 69 个降至 36 个
+- **图片尺寸与空 src 兜底**：首页各图片组件补充宽高属性与空值 trim 判断，避免空 `src` 与布局偏移
+
+### 升级说明
+
+1. 按常规方式更新前后端并构建前端
+2. 重启后端后，在 `server/` 目录执行 `npm run optimize:icons -- --dry-run` 预览，再执行 `npm run optimize:icons` 转换存量图标
 
 ---
 

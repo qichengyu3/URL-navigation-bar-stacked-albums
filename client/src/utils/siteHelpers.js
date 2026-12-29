@@ -1,4 +1,5 @@
 import { getImageUrl } from '../composables/useSettings'
+import { iconUrl } from './image'
 
 const AVATAR_COLORS = [
   '#3B82F6', '#6366F1', '#8B5CF6', '#A855F7', '#EC4899', '#EF4444',
@@ -77,11 +78,13 @@ export function siteAvatarColor(site) {
   return AVATAR_COLORS[h % AVATAR_COLORS.length]
 }
 
-/** 解析站点图标地址 */
+/** 解析站点图标地址（本地上传的位图统一走 96px WebP 缩略图，避免 512px 大图直出） */
 export function getSiteIconUrl(icon) {
-  if (!icon) return ''
-  if (icon.startsWith('http')) return icon
-  return getImageUrl(icon)
+  if (!icon || typeof icon !== 'string') return ''
+  const trimmed = icon.trim()
+  if (!trimmed) return ''
+  if (trimmed.startsWith('http')) return trimmed
+  return iconUrl(getImageUrl(trimmed), 96)
 }
 
 /** 只放行 http/https，拦截 javascript:、data: 等伪协议 */

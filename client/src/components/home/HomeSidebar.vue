@@ -12,11 +12,11 @@
     <div class="sidebar-header">
       <!-- 点左上角 Logo / 站点名：整页刷新 -->
       <a href="/" class="flex items-center gap-2.5 min-w-0" title="刷新页面">
-        <div v-if="settings.logo" class="w-8 h-8 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700 flex-shrink-0">
-          <img :src="getImageUrl(settings.logo)" :alt="settings.siteName || 'Logo'" class="w-full h-full object-contain" />
+        <div v-if="settings.logo && settings.logo.trim()" class="w-8 h-8 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700 flex-shrink-0">
+          <img :src="iconUrl(getImageUrl(settings.logo.trim()), 96)" :alt="settings.siteName || 'Logo'" width="32" height="32" decoding="async" class="w-full h-full object-contain" />
         </div>
         <div v-else class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0">
-          <span class="text-white text-sm font-semibold">T</span>
+          <span class="text-white text-sm font-semibold">享</span>
         </div>
         <span class="font-semibold text-slate-800 dark:text-slate-100 text-base tracking-tight truncate">{{ settings.siteName || 'TabHub 导航' }}</span>
       </a>
@@ -85,6 +85,7 @@
 
 <script setup>
 import { getImageUrl } from '../../composables/useSettings'
+import { iconUrl } from '../../utils/image'
 
 defineProps({
   drawerOpen: {

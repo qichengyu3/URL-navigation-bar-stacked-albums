@@ -4,7 +4,7 @@ import { createPinia } from 'pinia'
 // 这里只补上通过 JS 调用的 ElMessage / ElMessageBox 的样式
 import 'element-plus/es/components/message/style/css'
 import App from './App.vue'
-import router, { prefetchViews } from './router'
+import router from './router'
 import { useAuthStore } from './stores/auth'
 import './assets/main.css'
 
@@ -26,36 +26,10 @@ if (bootLoader) {
   }, delay)
 }
 
-// PWA：生产环境注册 Service Worker（离线应用壳 + 前台静态资源预缓存）
+// PWA：生产环境注册 Service Worker（离线应用壳 + 轻量前台静态资源预缓存）
+// 不再在首页空闲期无条件 import 博客详情/相册/后台分包，避免把 marked+DOMPurify (97KB) 拉入首页主线程执行
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
   })
-}
-
-// 首屏渲染完成后的空闲时间预取常用页面分包；
-// 已登录管理员再预取后台各页面分包，后台点菜单切换更跟手
-const runIdle = (fn) =>
-  window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500)
-
-runIdle(() => prefetchViews(['BlogList', 'BlogDetail']))
-setTimeout(() => runIdle(() => prefetchViews(['Albums', 'AlbumDetail'])), 1500)
-if (localStorage.getItem('token')) {
-  setTimeout(
-    () =>
-      runIdle(() =>
-        prefetchViews([
-          'AdminDashboard',
-          'AdminSites',
-          'AdminCategories',
-          'AdminBlog',
-          'AdminBlogEdit',
-          'AdminAnalytics',
-          'AdminVisitLogs',
-          'AdminSettings',
-          'AdminAuditLogs'
-        ])
-      ),
-    800
-  )
 }

@@ -2,8 +2,12 @@
   <div class="home-hero-row">
     <div class="home-hero-banner">
       <img
-        v-if="settings.bannerImage"
-        :src="imgUrl(getImageUrl(settings.bannerImage), 1600)"
+        v-if="settings.bannerImage && settings.bannerImage.trim()"
+        :src="imgUrl(getImageUrl(settings.bannerImage.trim()), 800)"
+        :srcset="imgSrcset(getImageUrl(settings.bannerImage.trim()), [640, 800, 1400, 1600])"
+        sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 340px), min(1400px, calc(100vw - 560px))"
+        width="1600"
+        height="500"
         alt="banner"
         decoding="async"
         fetchpriority="high"
@@ -189,7 +193,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { getImageUrl } from '../../composables/useSettings'
-import { imgUrl } from '../../utils/image'
+import { imgUrl, imgSrcset } from '../../utils/image'
 
 const props = defineProps({
   settings: {

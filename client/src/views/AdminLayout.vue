@@ -77,6 +77,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { prefetchViews } from '../router'
 import { useAuthStore } from '../stores/auth'
 import { useSettings } from '../composables/useSettings'
 import '../assets/admin-tech.css'
@@ -193,6 +194,23 @@ onMounted(() => {
       goLoginExpired()
     }
   }, 30 * 1000)
+
+  // 仅在真正进入管理后台后才空闲预取其余后台分包，绝不污染前台首页网络与主线程
+  const runIdle = (fn) =>
+    window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1200)
+  runIdle(() =>
+    prefetchViews([
+      'AdminDashboard',
+      'AdminSites',
+      'AdminCategories',
+      'AdminBlog',
+      'AdminBlogEdit',
+      'AdminAnalytics',
+      'AdminVisitLogs',
+      'AdminSettings',
+      'AdminAuditLogs'
+    ])
+  )
 })
 
 onUnmounted(() => {

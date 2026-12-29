@@ -18,7 +18,7 @@ import sharp from 'sharp';
 const RESIZABLE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const MIME = { webp: 'image/webp', jpg: 'image/jpeg' };
-const ALLOWED_IMAGE_WIDTHS = [320, 480, 640, 800, 1400, 1600];
+const ALLOWED_IMAGE_WIDTHS = [96, 320, 480, 640, 800, 1400, 1600];
 // 与 utils/image.js 一致，拦截像素解压炸弹（约 1 亿像素上限）
 const MAX_INPUT_PIXELS = 100 * 1e6;
 export { ALLOWED_IMAGE_WIDTHS };

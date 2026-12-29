@@ -21,10 +21,13 @@
         <span :class="['hot-mobile-rank', index < 3 ? 'hot-mobile-rank-' + (index + 1) : '']">{{ index + 1 }}</span>
         <div class="w-8 h-8 flex-shrink-0 rounded-lg hot-card-icon flex items-center justify-center overflow-hidden">
           <img
-            v-if="site.icon && !failedIcons.has(site.id)"
+            v-if="site.icon && String(site.icon).trim() && !failedIcons.has(site.id)"
             :src="getSiteIconUrl(site.icon)"
             :alt="site.title"
+            width="20"
+            height="20"
             loading="lazy"
+            decoding="async"
             class="w-5 h-5 object-contain"
             @error="$emit('icon-error', site.id)"
           />
@@ -78,10 +81,13 @@
         >
           <div class="w-7 h-7 flex-shrink-0 rounded-lg hot-card-icon flex items-center justify-center overflow-hidden">
             <img
-              v-if="site.icon && !failedIcons.has(site.id)"
+              v-if="site.icon && String(site.icon).trim() && !failedIcons.has(site.id)"
               :src="getSiteIconUrl(site.icon)"
               :alt="site.title"
+              width="20"
+              height="20"
               loading="lazy"
+              decoding="async"
               class="w-5 h-5 object-contain card-icon"
               @error="$emit('icon-error', site.id)"
             />

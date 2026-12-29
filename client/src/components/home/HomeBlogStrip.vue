@@ -25,9 +25,19 @@
         >
           <div
             class="blog-mini-cover"
-            :style="{ background: post.cover ? undefined : coverGradient(post.category?.color, post.id) }"
+            :style="{ background: post.cover && post.cover.trim() ? undefined : coverGradient(post.category?.color, post.id) }"
           >
-            <img v-if="post.cover" :src="imgUrl(post.cover, 640)" :alt="post.title" loading="lazy" decoding="async" />
+            <img
+              v-if="post.cover && post.cover.trim()"
+              :src="imgUrl(post.cover.trim(), 320)"
+              :srcset="imgSrcset(post.cover.trim(), [320, 640])"
+              sizes="(max-width: 639px) 28vw, (max-width: 1023px) 18vw, 13vw"
+              width="320"
+              height="180"
+              :alt="post.title"
+              loading="lazy"
+              decoding="async"
+            />
             <span v-else class="blog-mini-letter">{{ (post.category?.name || '博').slice(0, 1) }}</span>
             <span v-if="post.category" class="blog-mini-cat">{{ post.category.name }}</span>
             <span v-if="post.pinned" class="blog-mini-pin">置顶</span>
@@ -46,7 +56,7 @@
 <script setup>
 import { ref, watch, nextTick, onMounted } from 'vue'
 import { coverGradient } from '../../api/blog'
-import { imgUrl } from '../../utils/image'
+import { imgUrl, imgSrcset } from '../../utils/image'
 
 const props = defineProps({
   posts: {

@@ -44,8 +44,8 @@ function injectSwPrecache() {
   if (fs.existsSync(assetsDir)) {
     for (const name of fs.readdirSync(assetsDir).sort()) {
       if (!/\.(js|css)$/.test(name)) continue;
-      // 后台页面分包不预缓存（按需缓存即可），减少首次安装 SW 的流量
-      if (name.startsWith('Admin')) continue;
+      // 仅预缓存轻量前台核心壳；后台页、Element Plus 组件、dayjs、Markdown 解析器等一律按需访问时再由 SW 运行时缓存
+      if (/^(Admin|el-|dayjs|markdown|LoginPage|NotFound|BarList)/i.test(name)) continue;
       list.push('/assets/' + name);
     }
   }
