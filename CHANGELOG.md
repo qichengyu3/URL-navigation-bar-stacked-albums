@@ -6,10 +6,38 @@
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
-| v2.1.1（最新） | 2026-12-29 | 图片全链路瘦身、首页渐进挂载与主线程减负，移动端 Lighthouse 性能 92 → 97。下载：[v2.1.1 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.1) |
+| v2.1.2（最新） | 2026-12-29 | 备份增强：访问日志与操作审计日志纳入 AES-256-GCM 加密备份。下载：[v2.1.2 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.2) |
+| v2.1.1 | 2026-12-29 | 图片全链路瘦身、首页渐进挂载与主线程减负，移动端 Lighthouse 性能 92 → 97。下载：[v2.1.1 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.1) |
 | v2.1.0 | 2026-12-29 | 安全加固与性能优化：操作审计、令牌吊销、备份完整性、统计与首页性能、电脑端修复。下载：[v2.1.0 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.0) |
 | v2.0.0 | 2026-12-23 | 新增博客模块、访问统计、专业软件下载、Electron 电脑端与 SEO 直出 |
 | v1.0.0 | 2026-10-19 | 首个开源版本：网址导航、相册、管理后台、COS 加密存储与备份恢复 |
+
+---
+
+## [2.1.2] - 2026-12-29
+
+备份完整性增强版本：在原有内容数据之外，把访问日志与操作审计日志纳入加密备份，支持完整导出与恢复。
+
+### 本次更新一览
+
+| 类别 | 更新内容 |
+| --- | --- |
+| 备份范围 | 新增 VisitLog（访问日志）与 AuditLog（操作审计日志）导出、校验与恢复 |
+| 备份格式 | 备份 version 升级为 `2.1`，仍为 AES-256-GCM 加密信封；旧版 v2.0 / v1.x 备份保持兼容 |
+| 后台界面 | 备份列表、恢复二次确认与恢复结果展示访问日志、操作审计条数 |
+| 兼容性 | 旧版备份未携带这两类日志时，恢复不会清空现有日志；新备份恢复会完整替换这两类日志 |
+
+### 新增
+
+- `collectExportData` 新增 `visitLogs`、`auditLogs` 数组及 `meta.visitLogCount`、`meta.auditLogCount`
+- `normalizeImportPayload` 校验并归一化访问日志全部字段（日期、时段、路径、访客指纹、IP、地区、设备、浏览器、来源、停留时长、管理员标记等）与审计日志字段
+- `replaceAllData` 恢复时先清空再分批写入访问日志与审计日志（避免 SQLite 单条 SQL 参数上限）
+- 备份索引与列表返回 `visitLogCount` / `auditLogCount`
+
+### 升级说明
+
+1. 更新前后端并重启后端
+2. 旧备份仍可正常下载、解密和恢复；如需包含访问日志与审计日志，升级后重新创建一份备份即可
 
 ---
 

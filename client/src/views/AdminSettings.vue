@@ -262,7 +262,7 @@
         </el-button>
       </div>
       <p class="text-xs text-slate-400 mb-4">
-        v2.0 全量备份包含全部分类、网站、博客文章、相册与照片、专业软件与下载链接、非敏感站点设置及点击明细，使用 AES-256-GCM 加密后保存，可下载留存或一键恢复（不含 COS 敏感密钥）。
+        v2.1 全量备份包含全部分类、网站、博客文章、相册与照片、专业软件与下载链接、非敏感站点设置、点击明细、访问日志与操作审计日志，使用 AES-256-GCM 加密后保存，可下载留存或一键恢复（不含 COS 敏感密钥、管理员账号与上传的图片文件）。
         系统每天凌晨 3:00 自动备份一次（带进程锁），服务端只保留最新 {{ maxBackups }} 份，超出后自动删除最旧的。
       </p>
 
@@ -307,6 +307,8 @@
               {{ item.categoryCount }} 个分类 · {{ item.siteCount }} 个网站 · {{ item.postCount || 0 }} 篇文章
               <template v-if="typeof item.albumCount === 'number'"> · {{ item.albumCount }} 个相册</template>
               <template v-if="typeof item.softwareCount === 'number'"> · {{ item.softwareCount }} 款软件</template>
+              <template v-if="typeof item.visitLogCount === 'number'"> · {{ item.visitLogCount }} 条访问日志</template>
+              <template v-if="typeof item.auditLogCount === 'number'"> · {{ item.auditLogCount }} 条审计</template>
               · {{ formatSize(item.size) }}
               <span v-if="item.encrypted" class="text-emerald-600 ml-1">· 已加密</span>
               <span v-if="item.corrupted" class="text-red-500 ml-1">（文件损坏）</span>
@@ -513,7 +515,8 @@ async function downloadSelected() {
 }
 
 async function restoreOne(item) {
-  const hasV2 = item.version === '2.0' || typeof item.albumCount === 'number' || typeof item.softwareCount === 'number'
+  const hasVisitAudit = typeof item.visitLogCount === 'number' || typeof item.auditLogCount === 'number'
+  const hasV2 = item.version === '2.0' || item.version === '2.1' || typeof item.albumCount === 'number' || typeof item.softwareCount === 'number'
   const hasBlog = typeof item.postCount === 'number'
   let scope
   if (hasV2) {
@@ -524,7 +527,9 @@ async function restoreOne(item) {
     ]
     if (typeof item.albumCount === 'number') parts.push(`${item.albumCount} 个相册`)
     if (typeof item.softwareCount === 'number') parts.push(`${item.softwareCount} 款软件`)
-    scope = `当前的分类、网站、博客、相册、专业软件及非敏感站点设置（${parts.join(' / ')}；COS 敏感密钥不受影响）`
+    if (typeof item.visitLogCount === 'number') parts.push(`${item.visitLogCount} 条访问日志`)
+    if (typeof item.auditLogCount === 'number') parts.push(`${item.auditLogCount} 条操作审计`)
+    scope = `当前的分类、网站、博客、相册、专业软件、非敏感站点设置、点击明细${hasVisitAudit ? '、访问日志与操作审计' : ''}（${parts.join(' / ')}；COS 敏感密钥不受影响）`
   } else if (hasBlog) {
     scope = `当前的分类、网站和博客文章（${item.categoryCount} 个分类 / ${item.siteCount} 个网站 / ${item.postCount} 篇文章）`
   } else {
@@ -549,6 +554,8 @@ async function restoreOne(item) {
     if (typeof counts.posts === 'number') extras.push(`${counts.posts} 篇文章`)
     if (typeof counts.albums === 'number') extras.push(`${counts.albums} 个相册`)
     if (typeof counts.softwares === 'number') extras.push(`${counts.softwares} 款软件`)
+    if (typeof counts.visitLogs === 'number') extras.push(`${counts.visitLogs} 条访问日志`)
+    if (typeof counts.auditLogs === 'number') extras.push(`${counts.auditLogs} 条操作审计`)
     const extraText = extras.length ? `、${extras.join('、')}` : ''
     ElMessage.success(`已恢复 ${counts.sites ?? 0} 个网站${extraText}`)
     await Promise.all([loadBackups(), loadSettings(), refreshSettings()])

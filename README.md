@@ -8,7 +8,8 @@
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
-| v2.1.1（最新） | 2026-12-29 | 图片瘦身与首页提速：站点图标 / Logo / 软件图标统一转为 96×96 WebP，新增 ICO 转码与 `optimize:icons` 批量脚本；Banner 与文章小卡改为响应式 `srcset`；首页分类区块渐进挂载、移除首页无条件预取、SW 预缓存由 69 个降至 36 个；补齐图片宽高与空 `src` 兜底。移动端 Lighthouse 性能 92 → 97，首页传输量 1577KB → 341KB。下载：[v2.1.1 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.1) |
+| v2.1.2（最新） | 2026-12-29 | 备份增强：备份格式升级到 v2.1，全量备份新增**访问日志（VisitLog）与操作审计日志（AuditLog）**，仍使用 AES-256-GCM 整体加密；后台备份列表与恢复确认显示访问日志 / 审计条数，旧版备份恢复时保留现有日志。下载：[v2.1.2 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.2) |
+| v2.1.1 | 2026-12-29 | 图片瘦身与首页提速：站点图标 / Logo / 软件图标统一转为 96×96 WebP，新增 ICO 转码与 `optimize:icons` 批量脚本；Banner 与文章小卡改为响应式 `srcset`；首页分类区块渐进挂载、移除首页无条件预取、SW 预缓存由 69 个降至 36 个；补齐图片宽高与空 `src` 兜底。移动端 Lighthouse 性能 92 → 97，首页传输量 1577KB → 341KB。下载：[v2.1.1 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.1) |
 | v2.1.0 | 2026-12-29 | 安全加固与性能优化：登录 / 改密限流、统一令牌吊销校验、SSRF 与 SVG 防护、图片解压炸弹限制；新增后台「操作审计」页、首页聚合接口 `/api/home/bootstrap` 与独立备份加密密钥；备份 v2.0 完整覆盖相册 / 专业软件 / 站点设置 / 点击明细，导入恢复加锁并支持 60 秒事务；首页组件化拆分、统计 SQL 下推与索引、恢复 HTTP 304 缓存与资源预压缩；电脑端默认进入「添加网址」页并修复开机自启。下载：[v2.1.0 Release](https://github.com/qichengyu3/URL-navigation-bar-stacked-albums/releases/tag/v2.1.0) |
 | v2.0.0 | 2026-12-23 | 在网址导航基础上新增博客（分类标签 / 封面 / B 站视频卡片 / 自动保存 / 定时发布）、访问统计与 Excel 导出、专业软件下载（分类方块 + 夸克网盘多版本弹窗）、Electron 电脑端、SEO 爬虫直出与 sitemap、首页骨架屏 / 暗色模式 / PWA |
 | v1.0.0 | 2026-10-19 | 首个开源版本：网址导航、相册（腾讯云 COS 可选托管）、管理后台（站点 / 分类增删改查、拖拽排序、批量导入导出、站点设置）、COS 密钥 AES-256-GCM 加密入库、一键备份恢复与 Docker Compose 部署 |

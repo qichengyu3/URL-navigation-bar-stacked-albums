@@ -105,6 +105,16 @@ export function normalizeImportPayload(payload) {
     return { error: 'Invalid import data: softwareClickLogs must be an array' };
   }
 
+  // 访问日志与操作审计日志（v2.1 起；旧版备份不含时保持现有数据不变）
+  const hasVisitLogs = !!(payload && payload.visitLogs !== undefined);
+  if (hasVisitLogs && !Array.isArray(payload.visitLogs)) {
+    return { error: 'Invalid import data: visitLogs must be an array' };
+  }
+  const hasAuditLogs = !!(payload && payload.auditLogs !== undefined);
+  if (hasAuditLogs && !Array.isArray(payload.auditLogs)) {
+    return { error: 'Invalid import data: auditLogs must be an array' };
+  }
+
   const normalizedCategories = [];
   const categoryIdSet = new Set();
   const slugSet = new Set();
@@ -422,6 +432,55 @@ export function normalizeImportPayload(payload) {
       });
     }
     result.softwareClickLogs = normalizedSoftwareClickLogs;
+  }
+
+  // ---------- 访问日志（v2.1） ----------
+  if (hasVisitLogs) {
+    const str = (v, fallback = '') => (typeof v === 'string' ? v : fallback);
+    const normalizedVisitLogs = [];
+    for (const log of payload.visitLogs) {
+      if (!log || typeof log !== 'object') continue;
+      normalizedVisitLogs.push({
+        day: str(log.day),
+        hour: Number.isInteger(log.hour) && log.hour >= 0 && log.hour <= 23 ? log.hour : 0,
+        path: str(log.path),
+        visitorId: str(log.visitorId),
+        ip: str(log.ip),
+        country: str(log.country),
+        region: str(log.region),
+        city: str(log.city),
+        isp: str(log.isp),
+        language: str(log.language),
+        device: str(log.device, 'desktop') || 'desktop',
+        browser: str(log.browser, '其他') || '其他',
+        platform: str(log.platform, '其他') || '其他',
+        referrerHost: str(log.referrerHost),
+        referrerType: str(log.referrerType, 'direct') || 'direct',
+        durationMs: Number.isInteger(log.durationMs) && log.durationMs >= 0 ? log.durationMs : 0,
+        isAdmin: !!log.isAdmin,
+        createdAt: toDate(log.createdAt) || new Date()
+      });
+    }
+    result.visitLogs = normalizedVisitLogs;
+  }
+
+  // ---------- 操作审计日志（v2.1） ----------
+  if (hasAuditLogs) {
+    const str = (v) => (typeof v === 'string' ? v : '');
+    const normalizedAuditLogs = [];
+    for (const log of payload.auditLogs) {
+      if (!log || typeof log !== 'object') continue;
+      normalizedAuditLogs.push({
+        userId: Number.isInteger(log.userId) ? log.userId : null,
+        username: str(log.username),
+        action: str(log.action),
+        target: str(log.target),
+        detail: str(log.detail),
+        ip: str(log.ip),
+        createdAt: toDate(log.createdAt) || new Date()
+      });
+    }
+    result.auditLogs = normalizedAuditLogs;
   }
 
   return result;
@@ -776,6 +835,24 @@ export async function replaceAllData(client, categories, sites, extras = null) {
       });
     }
   }
+
+  // ---------- 访问日志（v2.1） ----------
+  if (extras && Array.isArray(extras.visitLogs)) {
+    await client.visitLog.deleteMany({});
+    const VISIT_CHUNK = 200;
+    for (let i = 0; i < extras.visitLogs.length; i += VISIT_CHUNK) {
+      await client.visitLog.createMany({ data: extras.visitLogs.slice(i, i + VISIT_CHUNK) });
+    }
+  }
+
+  // ---------- 操作审计日志（v2.1） ----------
+  if (extras && Array.isArray(extras.auditLogs)) {
+    await client.auditLog.deleteMany({});
+    const AUDIT_CHUNK = 500;
+    for (let i = 0; i < extras.auditLogs.length; i += AUDIT_CHUNK) {
+      await client.auditLog.createMany({ data: extras.auditLogs.slice(i, i + AUDIT_CHUNK) });
+    }
+  }
 }
 
 /**
@@ -795,7 +872,9 @@ export async function collectExportData(meta = {}) {
     softwares,
     settings,
     clickLogs,
-    softwareClickLogs
+    softwareClickLogs,
+    visitLogs,
+    auditLogs
   ] = await Promise.all([
     prisma.category.findMany({
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }]
@@ -825,13 +904,15 @@ export async function collectExportData(meta = {}) {
     prisma.softwareClickLog.findMany({
       select: { softwareId: true, createdAt: true },
       orderBy: [{ id: 'asc' }]
-    })
+    }),
+    prisma.visitLog.findMany({ orderBy: [{ id: 'asc' }] }),
+    prisma.auditLog.findMany({ orderBy: [{ id: 'asc' }] })
   ]);
 
   const photoCount = albums.reduce((sum, a) => sum + (a.photos?.length || 0), 0);
 
   return {
-    version: '2.0',
+    version: '2.1',
     exportedAt: new Date().toISOString(),
     meta: {
       categoryCount: categories.length,
@@ -845,6 +926,8 @@ export async function collectExportData(meta = {}) {
       settingCount: settings.length,
       clickLogCount: clickLogs.length,
       softwareClickLogCount: softwareClickLogs.length,
+      visitLogCount: visitLogs.length,
+      auditLogCount: auditLogs.length,
       ...meta
     },
     categories: categories.map((cat) => ({
@@ -957,6 +1040,37 @@ export async function collectExportData(meta = {}) {
     // ---------- 软件点击日志 ----------
     softwareClickLogs: softwareClickLogs.map((log) => ({
       softwareId: log.softwareId,
+      createdAt: log.createdAt
+    })),
+    // ---------- 访问日志（v2.1） ----------
+    visitLogs: visitLogs.map((log) => ({
+      day: log.day,
+      hour: log.hour,
+      path: log.path,
+      visitorId: log.visitorId,
+      ip: log.ip,
+      country: log.country,
+      region: log.region,
+      city: log.city,
+      isp: log.isp,
+      language: log.language,
+      device: log.device,
+      browser: log.browser,
+      platform: log.platform,
+      referrerHost: log.referrerHost,
+      referrerType: log.referrerType,
+      durationMs: log.durationMs,
+      isAdmin: !!log.isAdmin,
+      createdAt: log.createdAt
+    })),
+    // ---------- 操作审计日志（v2.1） ----------
+    auditLogs: auditLogs.map((log) => ({
+      userId: log.userId ?? null,
+      username: log.username,
+      action: log.action,
+      target: log.target,
+      detail: log.detail,
+      ip: log.ip,
       createdAt: log.createdAt
     }))
   };

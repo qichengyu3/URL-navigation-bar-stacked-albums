@@ -298,6 +298,8 @@ async function statEntry(filename) {
         : (data?.meta?.photoCount ?? null),
       softwareCount: Array.isArray(data?.softwares) ? data.softwares.length : (data?.meta?.softwareCount ?? null),
       settingCount: Array.isArray(data?.settings) ? data.settings.length : (data?.meta?.settingCount ?? null),
+      visitLogCount: Array.isArray(data?.visitLogs) ? data.visitLogs.length : (data?.meta?.visitLogCount ?? null),
+      auditLogCount: Array.isArray(data?.auditLogs) ? data.auditLogs.length : (data?.meta?.auditLogCount ?? null),
       encrypted
     };
   } catch {
@@ -375,6 +377,8 @@ export async function createBackup({ label = '' } = {}) {
     photoCount: data.meta.photoCount ?? 0,
     softwareCount: data.meta.softwareCount ?? 0,
     settingCount: data.meta.settingCount ?? 0,
+    visitLogCount: data.meta.visitLogCount ?? 0,
+    auditLogCount: data.meta.auditLogCount ?? 0,
     encrypted: true,
     size: (await fs.stat(target)).size
   });
@@ -502,7 +506,9 @@ export async function restoreBackup(filename) {
       softwares: Array.isArray(normalized.softwares) ? normalized.softwares.length : null,
       settings: Array.isArray(normalized.settings) ? normalized.settings.length : null,
       clickLogs: Array.isArray(normalized.clickLogs) ? normalized.clickLogs.length : null,
-      softwareClickLogs: Array.isArray(normalized.softwareClickLogs) ? normalized.softwareClickLogs.length : null
+      softwareClickLogs: Array.isArray(normalized.softwareClickLogs) ? normalized.softwareClickLogs.length : null,
+      visitLogs: Array.isArray(normalized.visitLogs) ? normalized.visitLogs.length : null,
+      auditLogs: Array.isArray(normalized.auditLogs) ? normalized.auditLogs.length : null
     },
     safetyBackup: safety.filename
   };
